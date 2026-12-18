@@ -1,53 +1,65 @@
-# qa-agents-toolkit
+# 🧪 QA Agents Toolkit
 
-Conjunto de subagentes Claude Code para automação de QA — bootstrap de suítes Playwright, escrita de testes, exploração livre, triagem de bugs e geração de release notes.
+Conjunto de subagentes e skills do [Claude Code](https://claude.com/claude-code) que cobrem o ciclo de QA de ponta a ponta: montar uma suíte Playwright do zero, escrever testes, explorar a aplicação atrás de bugs, triar falhas e gerar release notes.
+
+Nasceu do meu dia a dia como QA: as tarefas que eu repetia em todo projeto viraram agentes que posso levar para qualquer repositório.
+
+> **Exemplo real:** a suíte [catpoker_automacao_playwright](https://github.com/Yurimatheussd/catpoker_automacao_playwright) foi construída com esses agentes, testando o [Cat Poker](https://github.com/Yurimatheussd/catPoker), uma aplicação em tempo real (WebSocket) rodando em produção.
+
+## Fluxo
+
+```text
+/bootstrap-automation  →  /write-tests  →  /explore  →  /bug-report  →  /release-notes
+   monta a suíte          cobre fluxos     caça bugs      documenta       resume o ciclo
+```
 
 ## Agentes
 
-- **automation-bootstrapper** — monta do zero uma suíte de automação Playwright (TypeScript) para qualquer site.
-- **test-writer** — escreve ou atualiza specs de teste Playwright em uma suíte já existente.
-- **explorer** — roda testes exploratórios livres contra uma aplicação web, caçando casos extremos que os testes roteirizados não cobrem.
-- **bug-hunter** — analisa falhas de teste e achados de exploração, produzindo relatórios de bug estruturados.
-- **release-notes-writer** — gera release notes resumindo a cobertura de testes e os bugs encontrados/corrigidos em um ciclo.
+| Agente | Skill | O que faz |
+| --- | --- | --- |
+| `automation-bootstrapper` | `/bootstrap-automation` | Monta do zero uma suíte Playwright (TypeScript) para qualquer site, a partir da URL e dos dados de login: config, Page Objects, mapa de seletores, documentação e testes smoke. |
+| `test-writer` | `/write-tests` | Escreve ou atualiza specs Playwright em uma suíte existente. |
+| `explorer` | `/explore` | Faz teste exploratório livre na aplicação, procurando casos extremos que os testes roteirizados não cobrem. Registra os achados em `reports/exploratory/`. |
+| `bug-hunter` | `/bug-report` | Analisa falhas de teste e achados de exploração e gera relatórios de bug estruturados, com severidade, em `reports/bugs/`. |
+| `release-notes-writer` | `/release-notes` | Gera release notes do ciclo com cobertura, resultado da execução, bugs encontrados e corrigidos e uma recomendação final (liberar, liberar com ressalvas ou não liberar). |
 
-## Skills
+## Como usar
 
-Cada agente tem uma skill (slash-command) correspondente em `.claude/skills/`:
+Requisitos: [Claude Code](https://claude.com/claude-code) e Node.js (para o Playwright).
 
-- `bootstrap-automation`
-- `write-tests`
-- `explore`
-- `bug-report`
-- `release-notes`
+```bash
+git clone https://github.com/Yurimatheussd/qa-agents-toolkit.git
+cp -r qa-agents-toolkit/.claude/agents qa-agents-toolkit/.claude/skills seu-projeto/.claude/
+```
 
-## Uso
+Depois, dentro do seu projeto, é só chamar a skill no Claude Code:
 
-Copie `.claude/agents/` e `.claude/skills/` para qualquer projeto para habilitar esses agentes e skills nele.
+```text
+/bootstrap-automation https://meu-site.com
+/explore área de checkout
+/bug-report
+```
+
+Os agentes perguntam o que faltar (URL, login, ambiente, fluxos prioritários) antes de mexer em arquivos. Senhas nunca são digitadas no chat: ficam em um `.env` local.
+
+## Licença
+
+[MIT](LICENSE)
 
 ---
 
-# qa-agents-toolkit (English)
+## English
 
-Claude Code subagents that bootstrap, test, explore, and report on QA automation suites (Playwright/TS).
+[Claude Code](https://claude.com/claude-code) subagents and skills covering the QA cycle end to end: scaffold a Playwright (TypeScript) suite from scratch, write tests, run exploratory testing, triage failures and generate release notes.
 
-## Agents
+**Real example:** [catpoker_automacao_playwright](https://github.com/Yurimatheussd/catpoker_automacao_playwright), built with these agents against [Cat Poker](https://github.com/Yurimatheussd/catPoker), a real-time (WebSocket) app running in production.
 
-- **automation-bootstrapper** — scaffolds a brand-new Playwright (TypeScript) automation suite from scratch for any target website.
-- **test-writer** — writes or updates Playwright test specs for an already-scaffolded suite.
-- **explorer** — runs free-form exploratory testing against a web app, hunting for edge cases not covered by scripted tests.
-- **bug-hunter** — analyzes test failures and exploratory findings, producing structured bug reports.
-- **release-notes-writer** — generates release notes summarizing test coverage and bugs found/fixed for a test cycle.
+| Agent | Skill | What it does |
+| --- | --- | --- |
+| `automation-bootstrapper` | `/bootstrap-automation` | Scaffolds a new Playwright suite for any site from its URL and login details. |
+| `test-writer` | `/write-tests` | Writes or updates Playwright specs in an existing suite. |
+| `explorer` | `/explore` | Runs free-form exploratory testing, hunting for edge cases scripted tests miss. |
+| `bug-hunter` | `/bug-report` | Turns test failures and exploratory findings into structured bug reports. |
+| `release-notes-writer` | `/release-notes` | Summarizes coverage, results and bugs for a test cycle, with a release recommendation. |
 
-## Skills
-
-Each agent has a matching slash-command skill under `.claude/skills/`:
-
-- `bootstrap-automation`
-- `write-tests`
-- `explore`
-- `bug-report`
-- `release-notes`
-
-## Usage
-
-Copy `.claude/agents/` and `.claude/skills/` into any project to enable these agents and skills there.
+**Usage:** copy `.claude/agents/` and `.claude/skills/` into your project and call the skills from Claude Code.
